@@ -5,6 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_valid()) {
     redirect(is_logged_in() ? 'dashboard.php' : 'login.php');
 }
 
+$adminLogout=isset($_SESSION['admin_session'])&&$_SESSION['admin_session']===true;
 $_SESSION = [];                                 
 if (ini_get('session.use_cookies')) {
     $p = session_get_cookie_params();
@@ -15,4 +16,4 @@ session_destroy();
 session_start();                                 
 session_regenerate_id(true);
 flash('success', 'You have been logged out safely. See you soon!');
-redirect('login.php');
+redirect($adminLogout?'admin-login.php':'login.php');
